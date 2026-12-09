@@ -209,6 +209,64 @@
   .opt-text b{font-family:'Fredoka';font-size:22px;font-weight:600;display:block;line-height:1.05;}
   .opt-desc{font-size:14px;font-weight:700;color:#4a4f5a;margin-top:4px;line-height:1.3;}
 
+  /* ---------- quiz ---------- */
+  .quiz-wrap{max-width:860px;margin:0 auto;width:100%;}
+  .quiz{
+    background:var(--paper);border:4px solid var(--ink);border-radius:26px;
+    box-shadow:var(--shadow);padding:20px 22px 18px;
+  }
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:900;font-size:13.5px;color:#5a5f6a;}
+  .quiz-score{background:var(--mustard);border:2.5px solid var(--ink);border-radius:999px;padding:4px 12px;color:var(--ink);white-space:nowrap;}
+  .quiz-bar{height:12px;background:#EFE3C8;border:2.5px solid var(--ink);border-radius:999px;margin:10px 0 16px;overflow:hidden;}
+  .quiz-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--mustard));transition:width .3s ease;}
+  .quiz-question{font-family:'Fredoka';font-size:clamp(19px,2.6vw,27px);line-height:1.15;margin:0 0 14px;}
+  .quiz-options{display:grid;gap:9px;}
+  .quiz-opt{
+    display:flex;align-items:center;gap:12px;text-align:left;
+    font-family:'Nunito';font-weight:800;font-size:15px;line-height:1.25;
+    background:#fff;border:3px solid var(--ink);border-radius:16px;
+    padding:11px 13px;cursor:pointer;transition:.12s;color:var(--ink);
+  }
+  .quiz-opt:hover:not(:disabled){transform:translateY(-2px);box-shadow:3px 3px 0 var(--ink);}
+  .quiz-opt .letter{
+    flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--ink);
+    display:grid;place-items:center;font-family:'Fredoka';font-size:14px;background:var(--cream);
+  }
+  .quiz-opt.correct{background:#C9EBA0;}
+  .quiz-opt.wrong{background:#FFC7B0;}
+  .quiz-opt.reveal{background:#FFF3C4;}
+  .quiz-opt:disabled{cursor:default;}
+  .quiz-feedback{margin-top:13px;font-size:14px;font-weight:700;line-height:1.35;display:none;}
+  .quiz-feedback.show{display:block;}
+  .quiz-feedback .fb-title{font-family:'Fredoka';font-size:17px;margin-bottom:3px;}
+  .quiz-feedback.correct .fb-title{color:#2e7d32;}
+  .quiz-feedback.wrong .fb-title{color:#c62828;}
+  .quiz-actions{display:flex;justify-content:flex-end;margin-top:14px;}
+  .quiz-actions .btn{font-size:16px;padding:10px 20px;box-shadow:5px 5px 0 var(--ink);}
+  .quiz-result{text-align:center;padding:6px 0 4px;grid-column:1/-1;}
+  .quiz-result .big{
+    font-family:'Fredoka';font-size:clamp(54px,10vw,90px);line-height:1;
+    color:var(--coral);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;
+    text-shadow:5px 5px 0 var(--mustard);
+  }
+  .quiz-result .badge{
+    display:inline-block;margin:12px 0 6px;padding:8px 18px;border:3px solid var(--ink);
+    border-radius:999px;background:var(--mustard);font-family:'Fredoka';font-size:22px;
+    box-shadow:var(--shadow-sm);
+  }
+  .quiz-result p{font-weight:800;color:#5a5f6a;margin:6px 0 14px;}
+  .quiz-result .scale{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:800;color:#6b6f78;margin-bottom:14px;}
+  .quiz-result .scale span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 9px;}
+  .quiz-result .scale span.on{background:var(--mustard);}
+
+  .quiz-slide .sect-head{margin-bottom:16px;}
+  .quiz-slide .sect-title{font-size:clamp(30px,4.8vw,50px);}
+  .quiz-slide .sect-sub{max-width:780px;}
+  .quiz-slide .quiz{padding:16px 18px 14px;}
+  .quiz-slide .quiz-options{gap:7px;}
+  .quiz-slide .quiz-opt{padding:9px 12px;}
+  .quiz-slide .quiz-bar{margin:8px 0 12px;}
+
   /* ---------- slide 4 chips ---------- */
   .cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
   .cat{
@@ -598,8 +656,47 @@
     </div>
   </section>
 
-  <!-- ============ 4. PICKS ============ -->
-  <section class="slide" data-slide="3">
+  <!-- ============ 4. QUIZ ============ -->
+  <section class="slide quiz-slide" data-slide="3">
+    <div class="wrap top">
+      <div class="sect-head">
+        <div>
+          <div class="sticker coral" style="margin-bottom:12px;">Bonus · le quiz</div>
+          <h2 class="sect-title">Le grand quiz <span class="hl">londonien</span></h2>
+          <p class="sect-sub">25 questions pour mériter ton titre. Réponds, on t'explique tout.</p>
+        </div>
+        <svg class="mini-cal" viewBox="0 0 200 150" role="img" aria-label="Quiz illustré">
+          <g stroke="#20232a" stroke-width="5" stroke-linejoin="round">
+            <rect x="34" y="34" width="118" height="86" rx="14" fill="#FFC93C"/>
+            <circle cx="72" cy="66" r="14" fill="#fff"/>
+            <path d="M66 66l5 5 9-10" fill="none" stroke-width="5"/>
+            <line x1="96" y1="60" x2="138" y2="60"/>
+            <line x1="96" y1="74" x2="130" y2="74"/>
+            <circle cx="72" cy="98" r="14" fill="#fff"/>
+            <path d="M66 103l5-5 4 4 6-7" fill="none" stroke-width="4"/>
+            <line x1="96" y1="92" x2="138" y2="92"/>
+            <line x1="96" y1="106" x2="126" y2="106"/>
+          </g>
+        </svg>
+      </div>
+      <div class="quiz-wrap">
+        <div class="quiz" id="quiz">
+          <div class="quiz-top">
+            <span id="quizProgress">Question 1 / 25</span>
+            <span class="quiz-score" id="quizScore">⭐ 0 bonne réponse</span>
+          </div>
+          <div class="quiz-bar"><span id="quizBar"></span></div>
+          <h3 class="quiz-question" id="quizQuestion"></h3>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div class="quiz-actions" id="quizActions"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. PICKS ============ -->
+  <section class="slide" data-slide="4">
     <div class="wrap top">
       <div class="sect-head">
         <div>
@@ -733,8 +830,8 @@
     </div>
   </section>
 
-  <!-- ============ 5. GALLERY ============ -->
-  <section class="slide" data-slide="4">
+  <!-- ============ 6. GALLERY ============ -->
+  <section class="slide" data-slide="5">
     <div class="wrap top">
       <div class="sect-head">
         <div>
@@ -756,8 +853,8 @@
     </div>
   </section>
 
-  <!-- ============ 6. ENVIES + RECAP ============ -->
-  <section class="slide" data-slide="5">
+  <!-- ============ 7. ENVIES + RECAP ============ -->
+  <section class="slide" data-slide="6">
     <div class="wrap top">
       <div class="sect-head">
         <div>
@@ -872,7 +969,7 @@
     $('#prev').disabled = idx === 0;
     $('#next').disabled = idx === slides.length - 1;
     slides[idx].scrollTop = 0;
-    if (idx === 4) renderGallery();
+    if (idx === 5) renderGallery();
   }
 
   $('#prev').addEventListener('click', () => go(idx - 1));
@@ -944,6 +1041,133 @@
       save(); updateCounts(); renderRecap();
     });
   });
+
+  /* ---------- quiz ---------- */
+  const QUIZ = [
+    { q: "« Big Ben », c'est en réalité le nom de…", a: ["La tour de l'horloge", "La grande cloche à l'intérieur de la tour", "L'horloge elle-même", "Le palais de Westminster"], correct: 1, exp: "Big Ben, c'est la grosse cloche (la « Great Bell »). Depuis 2012, la tour s'appelle Elizabeth Tower, en hommage au jubilé de diamant d'Elizabeth II." },
+    { q: "Dans le métro londonien, une voix répète sans cesse « Mind the gap ». Ça veut dire quoi ?", a: ["Attention à l'espace entre le train et le quai", "Pensez à valider votre ticket", "Laissez descendre avant de monter", "Attention aux pickpockets"], correct: 0, exp: "La phrase est devenue un symbole de Londres et on la retrouve sur des tonnes de souvenirs." },
+    { q: "Dans Harry Potter, la voie 9¾ se trouve dans quelle gare de Londres ?", a: ["Paddington", "Waterloo", "King's Cross", "Victoria"], correct: 2, exp: "C'est à King's Cross que les sorciers prennent le Poudlard Express. Dans la vraie gare, un chariot à moitié enfoncé dans le mur attend les fans pour la photo." },
+    { q: "Selon la légende de la Tour de Londres, que se passera-t-il si les corbeaux la quittent ?", a: ["La Tamise débordera", "Le royaume s'effondrera", "Il pleuvra pendant 40 jours", "Les joyaux de la Couronne disparaîtront"], correct: 1, exp: "C'est pour ça qu'on y garde toujours au moins six corbeaux. Un gardien s'occupe d'eux : le Ravenmaster." },
+    { q: "Quelle est l'adresse de Sherlock Holmes ?", a: ["10 Downing Street", "221B Baker Street", "4 Privet Drive", "32 Windsor Gardens"], correct: 1, exp: "Un musée s'y trouve aujourd'hui. Les autres adresses sont celles du Premier ministre, de Harry Potter et… de Paddington !" },
+    { q: "Dans Love Actually, comment Mark déclare-t-il son amour à Juliet devant sa porte ?", a: ["En chantant sous la pluie", "Avec des pancartes qu'il fait défiler", "Avec une boombox au-dessus de la tête", "En lui lisant un poème"], correct: 1, exp: "Il fait défiler des pancartes en silence en faisant croire à des chanteurs de Noël : « To me, you are perfect »…" },
+    { q: "Quel est l'aliment préféré de l'ours Paddington, qu'il cache toujours sous son chapeau ?", a: ["Le miel", "Les scones", "Un sandwich à la marmelade", "Le fish and chips"], correct: 2, exp: "Il le garde « en cas d'urgence ». En 2022, il en a même partagé un avec la reine Elizabeth II pour son jubilé." },
+    { q: "Combien mesure à peu près la grande roue du London Eye ?", a: ["85 mètres", "135 mètres", "200 mètres", "300 mètres"], correct: 1, exp: "Un tour dure une trentaine de minutes, idéal pour un moment en amoureux au-dessus de la Tamise." },
+    { q: "Dans Orgueil et Préjugés de Jane Austen, quel est le prénom de Mr Darcy ?", a: ["William", "Edward", "Fitzwilliam", "Charles"], correct: 2, exp: "Fitzwilliam Darcy. Charles est le prénom de son ami Bingley." },
+    { q: "Comment s'appelle le haut bonnet noir en fourrure des gardes de Buckingham Palace ?", a: ["Un bowler", "Un bearskin", "Un top hat", "Un busby royal"], correct: 1, exp: "Le bearskin (« peau d'ours ») mesure environ 45 cm de haut et pèse plus d'un demi-kilo." },
+    { q: "Dans Doctor Who, le TARDIS, la machine à voyager dans le temps, ressemble à…", a: ["Une cabine téléphonique rouge", "Un bus à impériale", "Une cabine de police bleue", "Un taxi noir londonien"], correct: 2, exp: "Il a l'allure d'une cabine de police bleue des années 1960, et il est « plus grand à l'intérieur » !" },
+    { q: "Quel quartier londonien est célèbre pour son marché alternatif, ses boutiques punk et son ambiance rock ?", a: ["Mayfair", "Camden", "Kensington", "Canary Wharf"], correct: 1, exp: "Camden Town, c'est des marchés, de la street food et des salles de concert. Amy Winehouse y vivait et une statue lui rend hommage." },
+    { q: "Dans Un chant de Noël de Charles Dickens, comment s'appelle le vieil avare qui déteste Noël ?", a: ["Ebenezer Scrooge", "Oliver Twist", "Uriah Heep", "Mr Grinch"], correct: 0, exp: "Ebenezer Scrooge et son célèbre « Bah ! Humbug ! ». Trois fantômes lui rendent visite et il finit par retrouver l'esprit de Noël." },
+    { q: "Dans le film Notting Hill, quel genre de livres vend la librairie de William (Hugh Grant) ?", a: ["Des romans d'amour", "Des livres de cuisine", "Des guides de voyage", "Des livres anciens"], correct: 2, exp: "Anna Scott (Julia Roberts) y entre un jour… Ça tombe bien pour préparer notre voyage !" },
+    { q: "Quel arôme donne au thé Earl Grey son goût si particulier ?", a: ["La bergamote", "La vanille", "La rose", "Le gingembre"], correct: 0, exp: "C'est un thé noir parfumé à la bergamote. Il porte le nom du comte Grey, Premier ministre britannique dans les années 1830." },
+    { q: "Comment appelle-t-on les Londoniens « pure souche » de l'East End, connus pour leur accent et leur argot qui rime ?", a: ["Les Geordies", "Les Cockneys", "Les Scousers", "Les Brummies"], correct: 1, exp: "Dans leur argot rimé, « apples and pears » veut dire « stairs » (escaliers) ! Les autres sont les habitants de Newcastle, Liverpool et Birmingham." },
+    { q: "Comment s'appelle le théâtre de Shakespeare reconstruit au bord de la Tamise ?", a: ["Le Old Vic", "Le Royal Albert Hall", "Le Globe", "Le Palladium"], correct: 2, exp: "Le Shakespeare's Globe a ouvert en 1997. Il est à ciel ouvert comme à l'époque, et on peut voir une pièce debout dans la fosse pour quelques livres." },
+    { q: "Quelle Spice Girl a porté la mythique mini-robe Union Jack aux Brit Awards de 1997 ?", a: ["Posh Spice (Victoria)", "Baby Spice (Emma)", "Scary Spice (Mel B)", "Ginger Spice (Geri)"], correct: 3, exp: "C'est Geri Halliwell, et sa robe est devenue une icône de la « Cool Britannia » des années 90." },
+    { q: "Dans Le Journal de Bridget Jones, Bridget arrive à une fête pensant que le thème est « Tarts and Vicars ». En quoi est-elle déguisée ?", a: ["En bonne sœur", "En lapin Playboy", "En reine Elizabeth", "En pirate"], correct: 1, exp: "Elle débarque en lapin, oreilles et queue comprises… mais le thème a été abandonné et tout le monde est en tenue chic. Grand moment de honte so British !" },
+    { q: "Dans la série The Crown, combien d'actrices différentes ont joué la reine Elizabeth II ?", a: ["1", "2", "3", "4"], correct: 2, exp: "Claire Foy l'a jouée jeune, puis Olivia Colman et enfin Imelda Staunton dans les dernières saisons." },
+    { q: "Quel groupe britannique chante « Bohemian Rhapsody » ?", a: ["The Beatles", "The Rolling Stones", "Queen", "Oasis"], correct: 2, exp: "Le groupe de Freddie Mercury a sorti la chanson en 1975. Elle dure près de 6 minutes et n'a pas de refrain, ce qui ne l'a pas empêchée de devenir un tube planétaire !" },
+    { q: "Dans Peter Pan, quel chemin faut-il prendre pour rejoindre le Pays imaginaire depuis Londres ?", a: ["Suivre la Tamise jusqu'à la mer", "La deuxième étoile à droite, et tout droit jusqu'au matin", "Passer par Big Ben à minuit", "Prendre le dernier métro"], correct: 1, exp: "Peter vient chercher Wendy et ses frères chez eux, à Londres, et s'envole avec eux par la fenêtre de la chambre." },
+    { q: "Pour quel service secret britannique travaille James Bond ?", a: ["Le MI5", "Le MI6", "Scotland Yard", "Le SAS"], correct: 1, exp: "Le MI6 s'occupe du renseignement à l'étranger, et son vrai siège se trouve au bord de la Tamise, à Vauxhall. Le MI5 gère la sécurité intérieure, et Scotland Yard, c'est la police de Londres." },
+    { q: "Comment Mary Poppins arrive-t-elle chez la famille Banks, à Londres ?", a: ["En taxi noir", "En volant avec son parapluie", "À dos de cerf-volant", "Par la cheminée"], correct: 1, exp: "Elle descend du ciel avec son parapluie à tête de perroquet. C'est elle qui prononce le fameux « Supercalifragilisticexpialidocious » !" },
+    { q: "Dernière question ! Au tournoi de tennis de Wimbledon, quel dessert est la tradition absolue ?", a: ["Le pudding", "Le crumble aux pommes", "Les fraises à la crème", "Le cheesecake"], correct: 2, exp: "Des dizaines de milliers de portions de fraises à la crème sont servies pendant le tournoi. Un bon plan pour un prochain voyage ? 🍓" }
+  ];
+
+  let quizIndex = 0, quizScore = 0, quizLocked = false;
+  const quizEls = {
+    progress: $('#quizProgress'),
+    score: $('#quizScore'),
+    bar: $('#quizBar'),
+    question: $('#quizQuestion'),
+    options: $('#quizOptions'),
+    feedback: $('#quizFeedback'),
+    actions: $('#quizActions')
+  };
+
+  function quizRender(){
+    const item = QUIZ[quizIndex];
+    quizLocked = false;
+    quizEls.progress.textContent = 'Question ' + (quizIndex + 1) + ' / ' + QUIZ.length;
+    quizEls.score.textContent = '⭐ ' + quizScore + (quizScore > 1 ? ' bonnes réponses' : ' bonne réponse');
+    quizEls.bar.style.width = (quizIndex / QUIZ.length * 100) + '%';
+    quizEls.question.textContent = item.q;
+    quizEls.feedback.className = 'quiz-feedback';
+    quizEls.feedback.innerHTML = '';
+    quizEls.actions.innerHTML = '';
+    quizEls.options.innerHTML = '';
+    item.a.forEach((choice, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'quiz-opt';
+      b.innerHTML = '<span class="letter">' + 'ABCD'[i] + '</span><span>' + escapeHtml(choice) + '</span>';
+      b.addEventListener('click', () => quizAnswer(i));
+      quizEls.options.appendChild(b);
+    });
+  }
+
+  function quizAnswer(i){
+    if (quizLocked) return;
+    quizLocked = true;
+    const item = QUIZ[quizIndex];
+    const buttons = Array.from(quizEls.options.querySelectorAll('.quiz-opt'));
+    buttons.forEach((b, j) => {
+      b.disabled = true;
+      if (j === item.correct) b.classList.add('correct');
+      else if (j === i) b.classList.add('wrong');
+    });
+    const good = i === item.correct;
+    if (good) quizScore++;
+    quizEls.score.textContent = '⭐ ' + quizScore + (quizScore > 1 ? ' bonnes réponses' : ' bonne réponse');
+    quizEls.feedback.className = 'quiz-feedback show ' + (good ? 'correct' : 'wrong');
+    quizEls.feedback.innerHTML =
+      '<div class="fb-title">' + (good ? '✅ Bravo !' : '❌ Presque ! La bonne réponse : ' + 'ABCD'[item.correct] + '.') + '</div>' +
+      '<div>' + escapeHtml(item.exp) + '</div>';
+    quizEls.bar.style.width = ((quizIndex + 1) / QUIZ.length * 100) + '%';
+    const last = quizIndex === QUIZ.length - 1;
+    quizEls.actions.innerHTML = '<button class="btn" id="quizNext">' + (last ? 'Voir mon score 🏆' : 'Question suivante →') + '</button>';
+    $('#quizNext').addEventListener('click', () => {
+      if (last) quizResult();
+      else {
+        quizIndex++;
+        quizRender();
+        setTimeout(() => quizEls.question.scrollIntoView({behavior:'smooth', block:'center'}), 60);
+      }
+    });
+    setTimeout(() => quizEls.actions.scrollIntoView({behavior:'smooth', block:'center'}), 80);
+  }
+
+  function quizResult(){
+    const total = QUIZ.length;
+    let badge, emoji, line;
+    if (quizScore <= 8){ badge = 'Tourist'; emoji = '🧳'; line = "Bon, on va devoir réviser… mais tu as le droit de revenir !"; }
+    else if (quizScore <= 17){ badge = 'Londoner en devenir'; emoji = '☂️'; line = "Pas mal du tout ! Encore quelques pubs et tu y es."; }
+    else { badge = 'Royal Highness'; emoji = '👑'; line = "Impressionnant. Tu mérites le trône (ou au moins un afternoon tea)."; }
+    quizEls.progress.textContent = 'Quiz terminé';
+    quizEls.score.textContent = '🏆 ' + quizScore + ' / ' + total;
+    quizEls.bar.style.width = '100%';
+    quizEls.question.textContent = '';
+    quizEls.options.innerHTML = '';
+    quizEls.feedback.className = 'quiz-feedback';
+    quizEls.actions.innerHTML = '';
+    const div = document.createElement('div');
+    div.className = 'quiz-result';
+    div.innerHTML =
+      '<div class="big">' + quizScore + ' / ' + total + '</div>' +
+      '<div class="badge">' + emoji + ' ' + badge + '</div>' +
+      '<p>' + line + '</p>' +
+      '<div class="scale">' +
+        '<span class="' + (quizScore <= 8 ? 'on' : '') + '">0–8 · Tourist 🧳</span>' +
+        '<span class="' + (quizScore >= 9 && quizScore <= 17 ? 'on' : '') + '">9–17 · Londoner en devenir ☂️</span>' +
+        '<span class="' + (quizScore >= 18 ? 'on' : '') + '">18–25 · Royal Highness 👑</span>' +
+      '</div>' +
+      '<button class="btn coral" id="quizRestart">↺ Recommencer le quiz</button>';
+    quizEls.options.appendChild(div);
+    $('#quizRestart').addEventListener('click', () => {
+      quizIndex = 0; quizScore = 0; quizLocked = false; quizRender();
+      setTimeout(() => quizEls.question.scrollIntoView({behavior:'smooth', block:'center'}), 60);
+    });
+    setTimeout(() => div.scrollIntoView({behavior:'smooth', block:'center'}), 80);
+  }
+
+  quizRender();
 
   /* ---------- envies ---------- */
   const envies = $('#envies');
