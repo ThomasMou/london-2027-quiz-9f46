@@ -407,6 +407,10 @@
   .dots{display:flex;gap:7px;}
   .dot{width:11px;height:11px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;cursor:pointer;padding:0;transition:.15s;}
   .dot.on{background:var(--coral);transform:scale(1.25);}
+  .dot.locked{opacity:.3;border-style:dashed;}
+  .nav-btn.blocked{opacity:.35;}
+  .lock-toast{position:fixed;left:50%;bottom:118px;transform:translate(-50%,10px);z-index:90;max-width:88vw;padding:11px 20px;border-radius:999px;background:var(--ink);color:#FFF6E5;font-family:'Nunito';font-weight:800;font-size:14px;line-height:1.3;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;text-align:center;}
+  .lock-toast.show{opacity:1;transform:translate(-50%,0);}
   .pick-counter{
     font-family:'Fredoka';font-weight:600;font-size:13px;
     background:var(--purple);color:#fff;border:2.5px solid var(--ink);
@@ -1366,7 +1370,8 @@
     date: null, transport: null, company: null,
     picks: { monuments:[], streets:[], parks:[], shops:[], food:[], other:[] },
     photos: {},
-    envies: ''
+    envies: '',
+    steps: { quiz: false, map: false }
   });
 
   let state = blankState();
@@ -1376,6 +1381,7 @@
       state = Object.assign(blankState(), saved);
       state.picks = Object.assign(blankState().picks, saved.picks || {});
       state.photos = Object.assign({}, saved.photos || {});
+      state.steps = Object.assign({ quiz: false, map: false }, saved.steps || {});
     }
   } catch(e){ /* ignore */ }
 
@@ -1392,14 +1398,72 @@
     dotsBox.appendChild(b);
   });
 
+  /* ---------- progression : impossible de sauter une étape ---------- */
+  const STEP_HINT = {
+    1: 'Choisis une date pour continuer.',
+    2: 'Choisis le transport et la formule.',
+    3: 'Termine les 25 questions du quiz.',
+    4: 'Termine la carte : réponds aux 10 lieux.',
+    5: 'Coche au moins une envie.'
+  };
+
+  function stepDone(i){
+    if (i <= 0 || i >= 6) return true;
+    if (i === 1) return !!state.date;
+    if (i === 2) return !!state.transport && !!state.company;
+    if (i === 3) return !!state.steps.quiz;
+    if (i === 4) return !!state.steps.map;
+    if (i === 5) return totalPicks() > 0;
+    return true;
+  }
+
+  function canGo(n){
+    if (n <= idx) return true;
+    for (let i = idx; i < n; i++) if (!stepDone(i)) return false;
+    return true;
+  }
+
+  function updateLocks(){
+    $$('.dot').forEach((d, i) => {
+      const locked = i > idx && !canGo(i);
+      d.classList.toggle('locked', locked);
+      d.setAttribute('aria-disabled', locked ? 'true' : 'false');
+    });
+    const nextBtn = $('#next');
+    if (nextBtn) nextBtn.classList.toggle('blocked', idx < slides.length - 1 && !canGo(idx + 1));
+  }
+
+  let lockTimer = null;
+  function lockHint(target){
+    let msg = null;
+    for (let i = idx; i < target; i++){ if (!stepDone(i)){ msg = STEP_HINT[i]; break; } }
+    if (!msg) return;
+    let el = document.getElementById('lockToast');
+    if (!el){
+      el = document.createElement('div');
+      el.id = 'lockToast';
+      el.className = 'lock-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = '🔒 ' + msg;
+    el.classList.add('show');
+    clearTimeout(lockTimer);
+    lockTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
   function go(n){
-    idx = Math.max(0, Math.min(slides.length - 1, n));
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (!canGo(n)){ lockHint(n); return; }
+    idx = n;
     slides.forEach((s, i) => s.classList.toggle('active', i === idx));
     $$('.dot').forEach((d, i) => d.classList.toggle('on', i === idx));
     $('#prev').disabled = idx === 0;
     $('#next').disabled = idx === slides.length - 1;
     slides[idx].scrollTop = 0;
     if (idx === 6) renderGallery();
+    updateLocks();
   }
 
   $('#prev').addEventListener('click', () => go(idx - 1));
@@ -1445,7 +1509,7 @@
       dateMsg.classList.remove('pop');
       void dateMsg.offsetWidth;
       dateMsg.classList.add('pop');
-      save(); renderRecap();
+      save(); renderRecap(); updateLocks();
     });
   });
 
@@ -1455,7 +1519,7 @@
       const q = card.dataset.q, v = card.dataset.v;
       state[q] = v;
       $$('.opt-card[data-q="' + q + '"]').forEach(c => c.classList.toggle('selected', c === card));
-      save(); renderRecap();
+      save(); renderRecap(); updateLocks();
     });
   });
 
@@ -1468,7 +1532,7 @@
       const i = arr.indexOf(val);
       if (i >= 0){ arr.splice(i, 1); chip.classList.remove('on'); }
       else { arr.push(val); chip.classList.add('on'); }
-      save(); updateCounts(); renderRecap();
+      save(); updateCounts(); renderRecap(); updateLocks();
     });
   });
 
@@ -1565,6 +1629,8 @@
   }
 
   function quizResult(){
+    state.steps.quiz = true;
+    save(); updateLocks();
     const total = QUIZ.length;
     let badge, emoji, line;
     if (quizScore <= 8){ badge = 'Tourist'; emoji = '🧳'; line = "Bon, on va devoir réviser… mais tu as le droit de revenir !"; }
@@ -1991,6 +2057,8 @@
   }
 
   function mapFinish(){
+    state.steps.map = true;
+    save(); updateLocks();
     mapEls.progress.textContent = 'Carte terminée';
     mapEls.score.textContent = '🏆 ' + mapScore + ' / ' + MAP_PLACES.length;
     mapEls.bar.style.width = '100%';
